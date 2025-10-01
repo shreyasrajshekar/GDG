@@ -24,3 +24,87 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+.grid-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  perspective: 800px;
+  overflow: hidden;
+  z-index: -20;
+}
+
+/* Wall grid (top 3/4) */
+.grid-wall {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 70%;
+  background:
+    repeating-linear-gradient(to right, gray 0 1px, transparent 1px 60px),
+    repeating-linear-gradient(to bottom, gray 0 1px, transparent 1px 60px);
+  transform: rotateX(0deg) translateZ(1px); /* slant toward viewer */
+  transform-origin: bottom;
+  
+}
+
+/* Floor grid (bottom 1/4) */
+.grid-floor {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 30%;
+  background:
+    repeating-linear-gradient(to right, gray 0 1px, transparent 1px 60px),
+    repeating-linear-gradient(to top, gray 0 1px, transparent 1px 60px);
+  transform: rotateX(80deg);
+  transform-origin: top;
+  
+}
+.circle {
+  position: absolute;
+  border-radius: 50%;
+  animation: float 6s ease-in-out infinite alternate;
+  border: 5px black;
+  box-shadow: 0 0 5px black;
+}
+
+.circlered { background: radial-gradient(circle at 30% 30%, #ff4d4d, #990000);
+  box-shadow: 0 0 7px black;width: 300px;height: 300px; }
+.circleblue { background: radial-gradient(circle at 30% 30%, #41b3ff, #006399);
+  box-shadow: 0 0 7px black; width: 200px;height: 200px;}
+.circlegreen { background: radial-gradient(circle at 30% 30%, #48ff48, #008b00);
+  box-shadow: 0 0 7px black;width: 175px;height: 175px; }
+.circleyellow { background: radial-gradient(circle at 30% 30%, #ffff3f, #b0b001);
+  box-shadow: 0 0 7px black;width: 250px;height: 250px; }
+
+  /*.circlered { background: red;width: 300px;height: 300px; }
+  .circleblue { background: blue; width: 200px;height: 200px;}
+  .circlegreen { background: green;width: 175px;height: 175px; }
+  .circleyellow { background: yellow;width: 250px;height: 250px; }*/
+
+
+.circle:nth-child(1) { animation-duration: 6s; }
+.circle:nth-child(2) { animation-duration: 8s; }
+.circle:nth-child(3) { animation-duration: 5s; }
+.circle:nth-child(4) { animation-duration: 7s; }
+@keyframes float {
+  0% { transform: translateY(0) translateX(0); }
+  50% { transform: translateY(-20px) translateX(10px); }
+  100% { transform: translateY(0) translateX(0); }
+}
+
+/* Animations */
+@keyframes moveFloor {
+  0% { background-position: 0 0, 0 0; }
+  100% { background-position: 0 50px, 50px 0; }
+}
+
+@keyframes moveWall {
+  0% { background-position: 0 0, 0 0; }
+  100% { background-position: 50px 0, 0 50px; }
+}
+
